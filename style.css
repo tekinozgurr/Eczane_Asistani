@@ -1,0 +1,526 @@
+:root {
+    /* LIGHT MODE */
+    --bg-body: #f4f7f6;
+    --bg-card: #ffffff;
+    --bg-child: #fafafa;
+
+    --text-main: #2d3436;
+    --text-muted: #636e72;
+    --text-strong: #000;
+
+    --border-color: #dfe6e9;
+
+    --primary: #00b894;
+    --primary-light: rgba(0, 184, 148, 0.1);
+    --primary-hover: #00a884;
+
+    --accent: #ff7675;
+    --accent-light: rgba(255, 118, 117, 0.1);
+
+    --shadow-soft: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+    --radius-l: 16px;
+    --radius-m: 12px;
+    --radius-s: 8px;
+
+    --transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+body.dark-mode {
+    /* DARK MODE */
+    --bg-body: #1e1e2e;
+    --bg-card: #252535;
+    --bg-child: #20202e;
+
+    --text-main: #cdd6f4;
+    --text-muted: #a6adc8;
+    --text-strong: #ffffff;
+
+    --border-color: #313244;
+
+    --primary: #94e2d5;
+    --primary-light: rgba(148, 226, 213, 0.1);
+    --primary-hover: #89dceb;
+
+    --accent: #f38ba8;
+    --accent-light: rgba(243, 139, 168, 0.1);
+
+    --shadow-soft: 0 10px 30px -10px rgba(0, 0, 0, 0.3);
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    margin: 0;
+    padding: 30px 20px;
+    transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* --- HEADER --- */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+h2 {
+    margin: 0;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.theme-switch {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    cursor: pointer;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-soft);
+    transition: var(--transition);
+}
+
+.theme-switch:hover {
+    transform: rotate(15deg) scale(1.05);
+}
+
+/* --- BİLDİRİM ALANI --- */
+#notification-area {
+    display: none;
+    background-color: var(--accent);
+    color: white;
+    padding: 15px 25px;
+    border-radius: var(--radius-m);
+    box-shadow: var(--shadow-soft);
+    margin-bottom: 25px;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    transition: var(--transition);
+    border: 3px solid transparent;
+}
+
+#notification-area .material-symbols-rounded {
+    color: white;
+}
+
+#notification-area:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.1);
+    box-shadow: 0 15px 30px -5px rgba(255, 118, 117, 0.4);
+}
+
+#notification-area.active-filter {
+    transform: translateY(0);
+    border-color: rgba(255, 255, 255, 0.5);
+    box-shadow: inset 0 3px 10px rgba(0, 0, 0, 0.2);
+    filter: brightness(0.95);
+}
+
+/* --- FORM KARTI --- */
+.card {
+    background-color: var(--bg-card);
+    border-radius: var(--radius-l);
+    padding: 35px;
+    box-shadow: var(--shadow-soft);
+    margin-bottom: 30px;
+    border: 1px solid var(--border-color);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    column-gap: 25px;
+    row-gap: 20px;
+    align-items: end;
+}
+
+.span-2 {
+    grid-column: span 2;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+label {
+    margin-bottom: 8px;
+    font-size: 0.75em;
+    font-weight: 800;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-left: 2px;
+}
+
+input {
+    padding: 14px 16px;
+    background-color: var(--bg-body);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-m);
+    color: var(--text-main);
+    font-size: 1.05em;
+    font-weight: 600;
+    width: 100%;
+    box-sizing: border-box;
+    transition: var(--transition);
+}
+
+input:focus {
+    border-color: var(--primary);
+    outline: none;
+    box-shadow: 0 0 0 4px var(--primary-light);
+    background-color: var(--bg-card);
+}
+
+/* --- BUTON GRUBU (Flex Yapısı) --- */
+.btn-group {
+    grid-column: 1 / -1;
+    /* Tüm satırı kapla */
+    display: flex;
+    gap: 20px;
+    margin-top: 15px;
+    width: 100%;
+}
+
+#addBtn {
+    flex: 3;
+    /* Genişlik oranı 3 */
+    background-color: var(--primary);
+    color: white;
+    padding: 15px;
+    box-shadow: 0 4px 15px var(--primary-light);
+    justify-content: center;
+    border: none;
+    border-radius: var(--radius-m);
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+#addBtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px var(--primary-light);
+}
+
+#addBtn.update-mode {
+    background-color: #f1c40f;
+    color: #2d3436;
+}
+
+#clearBtn {
+    flex: 1;
+    /* Genişlik oranı 1 */
+    background-color: transparent;
+    border: 2px solid var(--border-color);
+    color: var(--text-muted);
+    padding: 15px;
+    justify-content: center;
+    border-radius: var(--radius-m);
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+#clearBtn:hover {
+    border-color: var(--text-muted);
+    color: var(--text-main);
+    background-color: var(--bg-body);
+}
+
+
+/* --- ARAMA --- */
+.search-wrapper {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.search-wrapper input {
+    width: 100%;
+    padding-left: 50px;
+    border-radius: 50px;
+    box-sizing: border-box;
+}
+
+.search-icon {
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+}
+
+/* --- LİSTE --- */
+.list-header {
+    display: grid;
+    grid-template-columns: 50px 2fr 1.5fr 1fr 1fr 60px;
+    padding: 0 20px;
+    margin-bottom: 10px;
+    color: var(--text-muted);
+    font-size: 0.7em;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.parent-row {
+    display: grid;
+    grid-template-columns: 50px 2fr 1.5fr 1fr 1fr 60px;
+    align-items: center;
+    background-color: var(--bg-card);
+    padding: 18px 20px;
+    margin-bottom: 12px;
+    border-radius: 50px;
+    box-shadow: var(--shadow-soft);
+    cursor: pointer;
+    border: 1px solid var(--border-color);
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.parent-row:hover {
+    transform: translateY(-2px);
+}
+
+.parent-row::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 6px;
+    background-color: var(--primary);
+    transition: var(--transition);
+}
+
+.parent-row.has-urgent::before {
+    background-color: var(--accent);
+}
+
+.parent-row strong {
+    font-size: 1.1em;
+    color: var(--text-main);
+}
+
+.toggle-icon {
+    font-size: 1.4em;
+    color: var(--text-muted);
+    transition: transform 0.4s;
+}
+
+.parent-row.active .toggle-icon {
+    transform: rotate(90deg);
+    color: var(--primary);
+}
+
+.icon-btn-add {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: none;
+    background: var(--bg-body);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.icon-btn-add:hover {
+    background: var(--primary);
+    color: white;
+    transform: rotate(90deg);
+}
+
+.child-row {
+    display: none;
+    background-color: var(--bg-card);
+    margin: -20px 15px 20px 15px;
+    border-radius: 0 0 20px 20px;
+    padding: 20px 0 10px 0;
+    border: 1px solid var(--border-color);
+    border-top: none;
+    position: relative;
+    z-index: 1;
+}
+
+.child-row.open {
+    display: block;
+    animation: slideDown 0.3s ease-out;
+}
+
+.drug-item {
+    display: grid;
+    grid-template-columns: 2fr 1.5fr auto;
+    align-items: center;
+    padding: 15px 25px;
+    border-bottom: 1px solid var(--border-color);
+    gap: 15px;
+}
+
+.drug-item:last-child {
+    border-bottom: none;
+}
+
+.drug-main {
+    font-size: 1.05em;
+    font-weight: 700;
+    color: var(--text-strong);
+}
+
+.drug-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.drug-meta span {
+    font-size: 0.85em;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.drug-meta .meta-icon {
+    font-size: 12px;
+    vertical-align: middle;
+    margin-right: 4px;
+    opacity: 0.7;
+}
+
+.drug-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    justify-content: flex-end;
+}
+
+.status-badge {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.8em;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.status-badge.urgent {
+    background: var(--accent-light);
+    color: var(--accent);
+}
+
+.status-badge.safe {
+    background: var(--primary-light);
+    color: var(--primary);
+}
+
+.action-icons {
+    display: flex;
+    gap: 5px;
+}
+
+.icon-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.icon-btn:hover {
+    background-color: var(--bg-body);
+    color: var(--text-main);
+}
+
+.icon-btn.delete:hover {
+    background-color: var(--accent-light);
+    color: var(--accent);
+}
+
+.icon-btn.edit:hover {
+    background-color: var(--primary-light);
+    color: var(--primary);
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .span-2 {
+        grid-column: span 1;
+    }
+
+    .btn-group {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .list-header {
+        display: none;
+    }
+
+    .parent-row {
+        grid-template-columns: 40px 1fr auto;
+        padding: 15px;
+    }
+
+    .parent-row>*:nth-child(3),
+    .parent-row>*:nth-child(5) {
+        display: none;
+    }
+
+    .drug-item {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        text-align: left;
+    }
+
+    .drug-actions {
+        justify-content: space-between;
+        margin-top: 5px;
+    }
+}

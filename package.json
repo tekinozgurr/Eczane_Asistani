@@ -1,0 +1,41 @@
+{
+  "name": "eczane-asistani",
+  "version": "1.0.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tekinozgurr/eczane-takip.git"
+  },
+  "description": "Eczane Takip Programı",
+  "main": "main.js",
+  "author": "Siz",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder"
+  },
+  "build": {
+    "appId": "com.eczane.asistani",
+    "publish": ["github"],
+    "productName": "Eczane Asistani",
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "icon.png"
+    },
+    "files": [
+      "**/*",
+      "!dist/*"
+    ]
+  },
+  "devDependencies": {
+    "electron": "latest",
+    "electron-builder": "^24.9.1"
+  },
+  "dependencies": {
+    "electron-updater": "^6.7.3"
+  }
+}

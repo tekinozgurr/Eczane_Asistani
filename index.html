@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eczane Asistanı v8</title>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0" />
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+        <header>
+            <h2>
+                <span class="material-symbols-rounded" style="font-size: 32px;">vaccines</span>
+                Eczane Asistanı
+            </h2>
+            <button class="theme-switch" onclick="toggleTheme()" title="Temayı Değiştir">
+                <span class="material-symbols-rounded" id="themeIcon">light_mode</span>
+            </button>
+        </header>
+
+        <div id="notification-area" onclick="toggleUrgentFilter()">
+            <div style="display:flex; align-items:center; gap:10px;">
+                <span class="material-symbols-rounded" style="font-size: 24px;">warning</span>
+                <span id="alert-msg" style="font-size: 1.05em;"></span>
+            </div>
+            <div style="display:flex; align-items:center; gap:5px; font-size:0.9em; opacity:0.8;">
+                <span id="filter-text">Filtrele</span>
+                <span class="material-symbols-rounded" id="filter-icon">filter_list</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>TC Kimlik No</label>
+                    <input type="text" id="tcNo" maxlength="11" placeholder="TC Giriniz" oninput="checkTcAndAutoFill()"
+                        autocomplete="off">
+                </div>
+                <div class="form-group span-2">
+                    <label>Hasta Adı Soyadı</label>
+                    <input type="text" id="patientName" placeholder="İsim Giriniz" list="patientList">
+                    <datalist id="patientList"></datalist>
+                </div>
+
+                <div class="form-group">
+                    <label>İlaç İsmi</label>
+                    <input type="text" id="drugName" placeholder="İlaç Adı">
+                </div>
+                <div class="form-group">
+                    <label>Barkod</label>
+                    <input type="text" id="barcode" placeholder="Okutunuz">
+                </div>
+                <div class="form-group">
+                    <label>Bitiş Tarihi</label>
+                    <input type="date" id="deadline">
+                </div>
+
+                <div class="btn-group">
+                    <button id="addBtn" onclick="handleRecord()">
+                        <span class="material-symbols-rounded">add_circle</span> Listeye Ekle
+                    </button>
+                    <button id="clearBtn" onclick="resetFormFull()">
+                        <span class="material-symbols-rounded">restart_alt</span> Temizle
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="search-wrapper">
+            <span class="material-symbols-rounded search-icon">search</span>
+            <input type="search" id="searchInput" placeholder="Hasta adı, TC veya İlaç ara..." onkeyup="filterTable()">
+        </div>
+
+        <div class="list-header">
+            <span></span>
+            <span>HASTA ADI</span>
+            <span>TC NO</span>
+            <span>DURUM</span>
+            <span>EN YAKIN TARİH</span>
+            <span style="text-align: right;">İŞLEM</span>
+        </div>
+
+        <div id="listContainer"></div>
+    </div>
+
+    <script src="app.js"></script>
+
+</body>
+
+</html>
